@@ -63,7 +63,7 @@
   /* Dark mode - Deep sophistication with warm amber accents */
   --background: #141212;
   --foreground: oklch(0.97 0.005 75);
-  --card: oklch(21.77% 0.00664 34.126);
+  --card: oklch(20.456% 0.00676 34.142);
   --card-foreground: oklch(0.97 0.005 75);
   --popover: oklch(0.16 0.02 30);
   --popover-foreground: oklch(0.97 0.005 75);
@@ -185,6 +185,10 @@
 
   .title{
     @apply text-6xl! lg:text-[78px]!
+  }
+
+  .title2{
+    @apply text-5xl! lg:text-[76px]!
   }
 
   .desc{

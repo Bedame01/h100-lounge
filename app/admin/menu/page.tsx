@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation"
 import { AdminNav } from "@/components/admin-nav"
 import { MenuManager } from "@/components/menu-manager"
-import { getRegularMenu, getVipMenu, getFoodMenu, getCocktailsMenu, getMocktailsMenu } from "@/lib/menu-service"
+import { getRegularMenu, getVipMenu, getFoodMenu, getCocktailsMenu, getMocktailsMenu, getRegularEventMenu, getVipEventMenu } from "@/lib/menu-service"
 
 export default async function AdminMenuPage() {
   const supabase = await import("@/lib/supabase/server").then((mod) => mod.createClient())
@@ -21,12 +21,14 @@ export default async function AdminMenuPage() {
     redirect("/")
   }
 
-  const [regular, vip, food, cocktails, mocktails] = await Promise.all([
+  const [regular, vip, food, cocktails, mocktails, eventRegular, eventVip] = await Promise.all([
     getRegularMenu(false),
     getVipMenu(false),
     getFoodMenu(false),
     getCocktailsMenu(false),
     getMocktailsMenu(false),
+    getRegularEventMenu(false),
+    getVipEventMenu(false),
   ])
 
   const categories = regular.map(({ items: _items, ...category }) => category)
@@ -38,6 +40,9 @@ export default async function AdminMenuPage() {
   const cocktailsItems = cocktails.flatMap((category) => category.items)
   const mocktailsCategories = mocktails.map(({ items: _items, ...category }) => category)
   const mocktailsItems = mocktails.flatMap((category) => category.items)
+  const eventCategories = eventRegular.map(({ items: _items, ...category }) => category)
+  const eventRegularItems = eventRegular.flatMap((category) => category.items)
+  const eventVipItems = eventVip.flatMap((category) => category.items)
 
   return (
     <div className="min-h-screen bg-background">
@@ -61,6 +66,9 @@ export default async function AdminMenuPage() {
           cocktailsItems={cocktailsItems}
           mocktailsCategories={mocktailsCategories}
           mocktailsItems={mocktailsItems}
+          eventCategories={eventCategories}
+          eventRegularItems={eventRegularItems}
+          eventVipItems={eventVipItems}
         />
       </main>
     </div>

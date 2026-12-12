@@ -8,11 +8,13 @@ import { getApprovalEmail, getCancellationEmail, formatSeatingArea } from "@/lib
 export type MenuItemTable =
   | "menu_items"
   | "menu_items_vip"
+  | "menu_items_event"
+  | "menu_items_event_vip"
   | "menu_items_food"
   | "menu_items_cocktails"
   | "menu_items_mocktails"
 export type CategoryTable = "categories" | "food_categories"
-export type CategoryMenuType = "regular" | "cocktails" | "mocktails"
+export type CategoryMenuType = "regular" | "cocktails" | "mocktails" | "event"
 
 export async function updateReservationStatus(reservationId: string, status: "pending" | "confirmed" | "cancelled") {
   const supabase = await createClient()

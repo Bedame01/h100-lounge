@@ -35,6 +35,9 @@ interface MenuManagerProps {
   cocktailsItems: MenuItem[]
   mocktailsCategories: MenuCategoryMeta[]
   mocktailsItems: MenuItem[]
+  eventCategories: MenuCategoryMeta[]
+  eventRegularItems: MenuItem[]
+  eventVipItems: MenuItem[]
 }
 
 export function MenuManager({
@@ -47,8 +50,11 @@ export function MenuManager({
   cocktailsItems: initialCocktailsItems,
   mocktailsCategories: initialMocktailsCategories,
   mocktailsItems: initialMocktailsItems,
+  eventCategories: initialEventCategories,
+  eventRegularItems: initialEventRegularItems,
+  eventVipItems: initialEventVipItems,
 }: MenuManagerProps) {
-  const [activeTab, setActiveTab] = useState<"regular" | "vip" | "food" | "cocktails" | "mocktails">("regular")
+  const [activeTab, setActiveTab] = useState<"regular" | "vip" | "food" | "cocktails" | "mocktails" | "event" | "event-vip">("regular")
   const [categories, setCategories] = useState(initialCategories)
   const [regularItems, setRegularItems] = useState(initialRegularItems)
   const [vipItems, setVipItems] = useState(initialVipItems)
@@ -58,21 +64,34 @@ export function MenuManager({
   const [cocktailsItems, setCocktailsItems] = useState(initialCocktailsItems)
   const [mocktailsCategories, setMocktailsCategories] = useState(initialMocktailsCategories)
   const [mocktailsItems, setMocktailsItems] = useState(initialMocktailsItems)
+  const [eventCategories, setEventCategories] = useState(initialEventCategories)
+  const [eventRegularItems, setEventRegularItems] = useState(initialEventRegularItems)
+  const [eventVipItems, setEventVipItems] = useState(initialEventVipItems)
   const { toast } = useToast()
 
   const categoryTable = activeTab === "food" ? "food_categories" : "categories"
   const activeCategoryType: CategoryMenuType =
-    activeTab === "cocktails" ? "cocktails" : activeTab === "mocktails" ? "mocktails" : "regular"
+    activeTab === "cocktails"
+      ? "cocktails"
+      : activeTab === "mocktails"
+        ? "mocktails"
+        : activeTab === "event" || activeTab === "event-vip"
+          ? "event"
+          : "regular"
   const itemTable =
     activeTab === "food"
       ? "menu_items_food"
       : activeTab === "vip"
         ? "menu_items_vip"
-        : activeTab === "cocktails"
-          ? "menu_items_cocktails"
-          : activeTab === "mocktails"
-            ? "menu_items_mocktails"
-            : "menu_items"
+        : activeTab === "event"
+          ? "menu_items_event"
+          : activeTab === "event-vip"
+            ? "menu_items_event_vip"
+            : activeTab === "cocktails"
+              ? "menu_items_cocktails"
+              : activeTab === "mocktails"
+                ? "menu_items_mocktails"
+                : "menu_items"
 
   const handleToggleAvailability = async (id: string, currentStatus: boolean, table: string) => {
     const result = await toggleMenuItemAvailability(id, !currentStatus, table as any)
@@ -85,6 +104,8 @@ export function MenuManager({
       if (table === "menu_items_food") setFoodItems(updater)
       if (table === "menu_items_cocktails") setCocktailsItems(updater)
       if (table === "menu_items_mocktails") setMocktailsItems(updater)
+      if (table === "menu_items_event") setEventRegularItems(updater)
+      if (table === "menu_items_event_vip") setEventVipItems(updater)
 
       toast({
         title: "Success",
@@ -102,6 +123,8 @@ export function MenuManager({
       if (table === "menu_items_food") setFoodItems((prev) => prev.filter((item) => item.id !== id))
       if (table === "menu_items_cocktails") setCocktailsItems((prev) => prev.filter((item) => item.id !== id))
       if (table === "menu_items_mocktails") setMocktailsItems((prev) => prev.filter((item) => item.id !== id))
+      if (table === "menu_items_event") setEventRegularItems((prev) => prev.filter((item) => item.id !== id))
+      if (table === "menu_items_event_vip") setEventVipItems((prev) => prev.filter((item) => item.id !== id))
 
       toast({
         title: "Success",
@@ -129,6 +152,7 @@ export function MenuManager({
       if (categoryType === "regular") setCategories(updateCategories)
       if (categoryType === "cocktails") setCocktailsCategories(updateCategories)
       if (categoryType === "mocktails") setMocktailsCategories(updateCategories)
+      if (categoryType === "event") setEventCategories(updateCategories)
     }
 
     if (table === "food_categories") {
@@ -145,6 +169,8 @@ export function MenuManager({
     if (table === "menu_items_food") setFoodItems((prev) => (prev.some((entry) => entry.id === item.id) ? prev.map((entry) => (entry.id === item.id ? item : entry)) : [...prev, item]))
     if (table === "menu_items_cocktails") setCocktailsItems((prev) => (prev.some((entry) => entry.id === item.id) ? prev.map((entry) => (entry.id === item.id ? item : entry)) : [...prev, item]))
     if (table === "menu_items_mocktails") setMocktailsItems((prev) => (prev.some((entry) => entry.id === item.id) ? prev.map((entry) => (entry.id === item.id ? item : entry)) : [...prev, item]))
+    if (table === "menu_items_event") setEventRegularItems((prev) => (prev.some((entry) => entry.id === item.id) ? prev.map((entry) => (entry.id === item.id ? item : entry)) : [...prev, item]))
+    if (table === "menu_items_event_vip") setEventVipItems((prev) => (prev.some((entry) => entry.id === item.id) ? prev.map((entry) => (entry.id === item.id ? item : entry)) : [...prev, item]))
   }
 
   const handleDeleteCategory = async (id: string, table: string) => {
@@ -159,6 +185,9 @@ export function MenuManager({
         setCocktailsItems((prev) => prev.filter((item) => item.category_id !== id))
         setMocktailsCategories((prev) => prev.filter((cat) => cat.id !== id))
         setMocktailsItems((prev) => prev.filter((item) => item.category_id !== id))
+        setEventCategories((prev) => prev.filter((cat) => cat.id !== id))
+        setEventRegularItems((prev) => prev.filter((item) => item.category_id !== id))
+        setEventVipItems((prev) => prev.filter((item) => item.category_id !== id))
       }
 
       if (table === "food_categories") {
@@ -358,10 +387,12 @@ export function MenuManager({
         />
       </div>
 
-      <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as "regular" | "vip" | "food" | "cocktails" | "mocktails")}>
+      <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as "regular" | "vip" | "food" | "cocktails" | "mocktails" | "event" | "event-vip")}>
         <TabsList>
           <TabsTrigger value="regular">Regular Menu</TabsTrigger>
           <TabsTrigger value="vip">VIP Menu</TabsTrigger>
+          <TabsTrigger value="event">Regular Event</TabsTrigger>
+          <TabsTrigger value="event-vip">VIP Event</TabsTrigger>
           <TabsTrigger value="food">Food Menu</TabsTrigger>
           <TabsTrigger value="cocktails">Cocktails</TabsTrigger>
           <TabsTrigger value="mocktails">Mocktails</TabsTrigger>
@@ -372,6 +403,12 @@ export function MenuManager({
         </TabsContent>
         <TabsContent value="vip">
           {renderCategoryCards(categories, vipItems, "categories", "menu_items_vip", "regular")}
+        </TabsContent>
+        <TabsContent value="event">
+          {renderCategoryCards(eventCategories, eventRegularItems, "categories", "menu_items_event", "event")}
+        </TabsContent>
+        <TabsContent value="event-vip">
+          {renderCategoryCards(eventCategories, eventVipItems, "categories", "menu_items_event_vip", "event")}
         </TabsContent>
         <TabsContent value="food">
           {renderCategoryCards(foodCategories, foodItems, "food_categories", "menu_items_food")}

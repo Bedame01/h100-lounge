@@ -84,7 +84,7 @@ export default function MenuPage() {
               Price<span className="font-serif italic text-accent font-medium tracking-tighter">List.</span>
             </h1>
             <p className="desc max-w-2xl mx-auto text-pretty">
-              Our List includes refreshing cocktails, premium spirits, chilled wines, smooth champagnes, and flavorful Dishes. Explore 😋🍷.
+              Our List includes refreshing cocktails, premium spirits, chilled wines, smooth champagnes, and flavorful Dishes. Explore 😋🍟🥗🥃🍷❤️.
             </p>
             <div className="allergiesInform flex items-center justify-center gap-2 max-w-lg mx-auto mt-6 bg-accent/5 py-2 px-4 border-accent/10 border rounded-full">
               <svg

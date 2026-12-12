@@ -17,9 +17,12 @@ const work = ["H100 LOUNGE AND BAR ✦ 100% RELAX, REFRESH AND REPEAT", "H100 LO
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
-  { href: "/menu", label: "Menu" },
-  { href: "/menuvip", label: "Vip Menu" },
   { href: "/faq", label: "FAQ" },
+  { href: "/policy", label: "Terms" },
+  // { href: "/menu", label: "Menu" },
+  // { href: "/menuvip", label: "Vip Menu" },
+  // { href: "/event-menu", label: "Event Menu" },
+  // { href: "/event-menu-vip", label: "VIP Event" },
 ]
 
 export function Navigation() {
@@ -65,7 +68,7 @@ export function Navigation() {
           </div>
 
           <Link href="/" className="md:w-1/3! md:mx-auto flex justify-center items-center">
-            <ThemeLogo className="w-16" />
+            <ThemeLogo className="w-17 lg:w-20!" />
           </Link>
           
           <div className="hidden md:flex items-center gap-4">

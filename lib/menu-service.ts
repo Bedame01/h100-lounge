@@ -26,7 +26,7 @@ export interface MenuItem {
   badges: string[] | null;
 }
 
-export type CategoryMenuType = "regular" | "cocktails" | "mocktails"
+export type CategoryMenuType = "regular" | "cocktails" | "mocktails" | "event"
 
 export interface MenuCategoryMeta {
   id: string;
@@ -233,6 +233,42 @@ export async function getMocktailsMenu(onlyAvailable = true): Promise<MenuCatego
     console.error('[Menu Service] Error fetching mocktails menu:', error);
     return [];
   }
+}
+
+async function getEventMenu(tableName: "menu_items_event" | "menu_items_event_vip", onlyAvailable = true): Promise<MenuCategory[]> {
+  try {
+    const supabase = await createClient()
+
+    const { data: categories, error: categoriesError } = await supabase
+      .from("categories")
+      .select("id, name, slug, description, display_order, category_type")
+      .eq("category_type", "event")
+      .order("display_order", { ascending: true })
+
+    if (categoriesError) throw categoriesError
+
+    let query = supabase.from(tableName).select("*").order("display_order", { ascending: true })
+    if (onlyAvailable) query = query.eq("is_available", true)
+
+    const { data: items, error: itemsError } = await query
+    if (itemsError) throw itemsError
+
+    return (categories || []).map((category) => ({
+      ...category,
+      items: (items || []).filter((item) => item.category_id === category.id),
+    }))
+  } catch (error) {
+    console.error(`[Menu Service] Error fetching ${tableName}:`, error)
+    return []
+  }
+}
+
+export async function getRegularEventMenu(onlyAvailable = true): Promise<MenuCategory[]> {
+  return getEventMenu("menu_items_event", onlyAvailable)
+}
+
+export async function getVipEventMenu(onlyAvailable = true): Promise<MenuCategory[]> {
+  return getEventMenu("menu_items_event_vip", onlyAvailable)
 }
 
 /**

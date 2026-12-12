@@ -7,7 +7,8 @@
     "dev": "next dev",
     "lint": "eslint .",
     "start": "next start",
-    "seed:menu": "node scripts/seed-price-lists.mjs"
+    "seed:menu": "node scripts/seed-price-lists.mjs",
+    "seed:event-menus": "node scripts/seed-event-menus.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
