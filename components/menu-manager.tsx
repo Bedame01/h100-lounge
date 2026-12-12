@@ -388,14 +388,14 @@ export function MenuManager({
       </div>
 
       <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as "regular" | "vip" | "food" | "cocktails" | "mocktails" | "event" | "event-vip")}>
-        <TabsList>
-          <TabsTrigger value="regular">Regular Menu</TabsTrigger>
-          <TabsTrigger value="vip">VIP Menu</TabsTrigger>
-          <TabsTrigger value="event">Regular Event</TabsTrigger>
-          <TabsTrigger value="event-vip">VIP Event</TabsTrigger>
-          <TabsTrigger value="food">Food Menu</TabsTrigger>
-          <TabsTrigger value="cocktails">Cocktails</TabsTrigger>
-          <TabsTrigger value="mocktails">Mocktails</TabsTrigger>
+        <TabsList className="grid h-auto w-full grid-cols-2 justify-stretch gap-1 overflow-visible p-1 sm:flex sm:flex-wrap sm:justify-start">
+          <TabsTrigger className="h-auto min-h-9 min-w-0 whitespace-normal px-2 py-2 text-center leading-tight sm:flex-none" value="regular">Regular Menu</TabsTrigger>
+          <TabsTrigger className="h-auto min-h-9 min-w-0 whitespace-normal px-2 py-2 text-center leading-tight sm:flex-none" value="vip">VIP Menu</TabsTrigger>
+          <TabsTrigger className="h-auto min-h-9 min-w-0 whitespace-normal px-2 py-2 text-center leading-tight sm:flex-none" value="event">Regular Event</TabsTrigger>
+          <TabsTrigger className="h-auto min-h-9 min-w-0 whitespace-normal px-2 py-2 text-center leading-tight sm:flex-none" value="event-vip">VIP Event</TabsTrigger>
+          <TabsTrigger className="h-auto min-h-9 min-w-0 whitespace-normal px-2 py-2 text-center leading-tight sm:flex-none" value="food">Food Menu</TabsTrigger>
+          <TabsTrigger className="h-auto min-h-9 min-w-0 whitespace-normal px-2 py-2 text-center leading-tight sm:flex-none" value="cocktails">Cocktails</TabsTrigger>
+          <TabsTrigger className="h-auto min-h-9 min-w-0 whitespace-normal px-2 py-2 text-center leading-tight sm:flex-none" value="mocktails">Mocktails</TabsTrigger>
         </TabsList>
 
         <TabsContent value="regular">

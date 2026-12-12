@@ -12,7 +12,7 @@ function Tabs({
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
-      className={cn('flex flex-col gap-2 bg', className)}
+      className={cn('flex flex-col gap-2 bg overflow-x-scroll w-full!', className)}
       {...props}
     />
   )
@@ -26,7 +26,7 @@ function TabsList({
     <TabsPrimitive.List
       data-slot="tabs-list"
       className={cn(
-        'bg-muted text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-lg p-[3px]',
+        'bg-muted text-muted-foreground w-full overflow-x-auto! inline-flex flex-row h-9 w-fit items-center justify-center rounded-lg p-[3px]',
         className,
       )}
       {...props}
