@@ -20,7 +20,7 @@ export default async function RegularEventMenuPage() {
               Event <span className="font-serif font-medium italic tracking-tighter text-accent">Menu.</span>
             </h1>
             <p className="desc mx-auto max-w-2xl text-pretty">
-              EOur List includes refreshing cocktails, premium spirits, chilled wines, smooth champagnes, and flavorful Dishes. Explore 😋🍟🥗🥃🍷❤️.
+              Our List includes refreshing cocktails, premium spirits, chilled wines, smooth champagnes, and flavorful Dishes. Explore 😋🍟🥗🥃🍷❤️.
             </p>
             <div className="allergiesInform mx-auto mt-6 flex max-w-lg items-center justify-center gap-2 rounded-full border border-accent/10 bg-accent/5 px-4 py-2">
               <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
